@@ -7,13 +7,19 @@ Clearly the controller needs to work against the external environment, however w
 
 Behavioural tests therefore operate in two modes. In the build they are set up to use the emulated repositories. In the integration environment tests they are set up to use the real repositories.
 
+Behavioural tests can modify the state of the system and are therefore not used in the production environment.
+
 ## Integration Tests
 These test the real repositories and can only run in the integration environment.
 
+## End to End Tests
+End to end tests are used to test complete scenarios, generally covering multiple end-user actions. They tend to be complex and brittle. Given all the other test types we have, end to end tests would not pick up many defects, but provide a valuable level of assurance that the system works correctly. Therefore we will only have one or two end to end tests at most. As they change state, they are only run in the integration environment.
+
+## Smoke Tests
+These tests verify that the service is actually hosted correctly and ready to use (including any external dependencies). The service must expose an endpoint that allows its health to be checked and can be used as part of an Application Insights availability test.
+
+The smoke tests do not change state and are run in every Release Management environment, including Production.
 ## Unit Tests
 Unit tests are tests that can run in an environment-independent manner, in the sense that they are entirely self-contained and do not require any kind of environment setup. They can run on developer machines and build servers. Unit tests are run in every build. They could be run in the release environments too, but there is not much point in doing so.
 
 We only use unit tests where the behavioural tests do not provide coverage. Typically this would be for "library" code. We also use them to test the emulated repositories, using the same test suite as the integration tests that test the real repositories.
-
-## Smoke Tests
-These tests verify that the service is actually hosted correctly and ready to use (including any external dependencies). The service must expose an endpoint that allows its health to be checked and can be used as part of an Application Insights availability test.
