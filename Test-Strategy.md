@@ -10,7 +10,7 @@ Behavioural tests therefore operate in two modes. In the build they are set up t
 Behavioural tests can modify the state of the system and are therefore not used in the production environment.
 
 ## Integration Tests
-These test the real adapters and can only run in the integration environment.
+These test the real adapters and can only run in the integration environment. The intent is to verify the contract between two components/services only. It is not the intent of these tests to verify complete end to end functionality, as that is a different problem, as described below.
 
 ## End to End Tests
 End to end tests are used to test complete scenarios, generally covering multiple end-user actions. They tend to be complex and brittle. Given all the other test types we have, end to end tests would not pick up many defects, but provide a valuable level of assurance that the system works correctly. Therefore we will only have one or two end to end tests at most. As they change state, they are only run in the integration environment.
