@@ -39,5 +39,5 @@
 **RefreshTokenReinitialize** If true, initially uses the refresh token in the configuration, else it is used from the bots user data.
 
 **TeamProjectOne** The first team project name that is used for the Acceptance Tests.
-.
+
 **TeamProjectTwo** The two team project name that is used for the Acceptance Tests.
