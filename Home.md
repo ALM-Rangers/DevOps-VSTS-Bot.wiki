@@ -1,3 +1,3 @@
-# Welcome to the Team-Services-Bot wiki!
+# Welcome to the VSTS-Bot wiki!
 
-[Test Strategy](https://github.com/ALM-Rangers/Team-Services-Bot/wiki/Test-Strategy)
+[Test Strategy](https://github.com/ALM-Rangers/VSTS-Bot/wiki/Test-Strategy)
